@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4:1 Multiplexer Simulator – Array Implementation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header -->
+    <header class="site-header">
+      <div class="header-text">
+        <h1>4:1 Multiplexer Simulator</h1>
+        <p class="subtitle">Interactive Digital Logic Demonstration</p>
+        <p class="header-desc">
+          A multiplexer selects one of four data inputs using two selection lines.
+        </p>
+      </div>
+      <button id="resetBtn" class="reset-btn" type="button">Reset</button>
+    </header>
+
+    <!-- 2. Inputs & Selection Lines -->
+    <section class="panel" aria-labelledby="inputsHeading">
+      <h2 id="inputsHeading" class="panel-title">Inputs &amp; Selection Lines</h2>
+
+      <div class="inputs-block">
+        <p class="group-label">Data Inputs</p>
+        <div class="data-inputs-grid">
+          <div class="input-item" data-input-box="0">
+            <span class="input-label">D0</span>
+            <button id="btn-d0" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle D0">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+            </button>
+            <span id="val-d0" class="input-value">0</span>
+          </div>
+
+          <div class="input-item" data-input-box="1">
+            <span class="input-label">D1</span>
+            <button id="btn-d1" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle D1">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+            </button>
+            <span id="val-d1" class="input-value">0</span>
+          </div>
+
+          <div class="input-item" data-input-box="2">
+            <span class="input-label">D2</span>
+            <button id="btn-d2" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle D2">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+            </button>
+            <span id="val-d2" class="input-value">0</span>
+          </div>
+
+          <div class="input-item" data-input-box="3">
+            <span class="input-label">D3</span>
+            <button id="btn-d3" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle D3">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+            </button>
+            <span id="val-d3" class="input-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="selection-block">
+        <p class="group-label">Selection Lines</p>
+        <div class="select-inputs-row">
+          <div class="select-item">
+            <span class="input-label">S1</span>
+            <button id="btn-s1" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle S1">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+            </button>
+            <span id="val-s1" class="select-state">OFF (0)</span>
+          </div>
+
+          <div class="select-item">
+            <span class="input-label">S0</span>
+            <button id="btn-s0" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle S0">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+            </button>
+            <span id="val-s0" class="select-state">OFF (0)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Circuit Diagram & Output Result (Two-Column Row) -->
+    <div class="two-col-row">
+      <section class="panel" aria-labelledby="circuitHeading">
+        <h2 id="circuitHeading" class="panel-title">4:1 Multiplexer Circuit</h2>
+
+        <div class="circuit-wrapper">
+          <div class="circuit-diagram" aria-label="4 to 1 Multiplexer Block Diagram">
+            <!-- Left: Four input lines -->
+            <div class="circuit-inputs">
+              <div id="circuit-in-0" class="circuit-input-row active-line">
+                <span class="pin-text">D0</span>
+                <span class="h-line"></span>
+              </div>
+              <div id="circuit-in-1" class="circuit-input-row">
+                <span class="pin-text">D1</span>
+                <span class="h-line"></span>
+              </div>
+              <div id="circuit-in-2" class="circuit-input-row">
+                <span class="pin-text">D2</span>
+                <span class="h-line"></span>
+              </div>
+              <div id="circuit-in-3" class="circuit-input-row">
+                <span class="pin-text">D3</span>
+                <span class="h-line"></span>
+              </div>
+            </div>
+
+            <!-- Center: Rectangular 4:1 MUX block -->
+            <div class="mux-block">
+              <span class="mux-label">4:1 MUX</span>
+            </div>
+
+            <!-- Right: Output line Y -->
+            <div class="circuit-output">
+              <span id="circuit-out-line" class="h-line output-line"></span>
+              <span id="circuit-out-label" class="pin-text output-pin">Y</span>
+            </div>
+
+            <!-- Bottom: Two selection lines entering from below -->
+            <div class="circuit-selects">
+              <div class="circuit-select-col">
+                <span class="v-line"></span>
+                <span class="pin-text">S1</span>
+              </div>
+              <div class="circuit-select-col">
+                <span class="v-line"></span>
+                <span class="pin-text">S0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="outputHeading">
+        <h2 id="outputHeading" class="panel-title">Output Result</h2>
+
+        <div class="output-card-body">
+          <div id="outputHighlightBox" class="output-prominent">
+            <span class="output-caption">Output</span>
+            <span id="outputText" class="output-big">Y = 0</span>
+          </div>
+
+          <div class="output-details">
+            <div class="detail-row">
+              <span class="detail-label">Selected Input</span>
+              <span id="selectedInputText" class="detail-value">D0</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Current Selection</span>
+              <span id="currentSelectionText" class="detail-value">S1 = 0, S0 = 0</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Calculated Array Index</span>
+              <span id="arrayIndexText" class="detail-value">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Selection Truth Table & Array Implementation (Two-Column Row) -->
+    <div class="two-col-row">
+      <section class="panel" aria-labelledby="tableHeading">
+        <h2 id="tableHeading" class="panel-title">Selection Truth Table</h2>
+
+        <table class="truth-table">
+          <thead>
+            <tr>
+              <th>S1</th>
+              <th>S0</th>
+              <th>Index</th>
+              <th>Selected Input</th>
+            </tr>
+          </thead>
+          <tbody id="truthTableBody">
+            <tr data-index="0" class="active-row">
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>D0</td>
+            </tr>
+            <tr data-index="1">
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+              <td>D1</td>
+            </tr>
+            <tr data-index="2">
+              <td>1</td>
+              <td>0</td>
+              <td>2</td>
+              <td>D2</td>
+            </tr>
+            <tr data-index="3">
+              <td>1</td>
+              <td>1</td>
+              <td>3</td>
+              <td>D3</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="arrayHeading">
+        <h2 id="arrayHeading" class="panel-title">Array Implementation</h2>
+
+        <ul class="array-points">
+          <li>Four data inputs are stored in an array: <code>data = [D0, D1, D2, D3]</code>.</li>
+          <li>Selection lines determine the array index.</li>
+          <li>The selected array element becomes the output.</li>
+        </ul>
+
+        <div class="formula-group">
+          <div class="formula-box">
+            <code>index = S1 * 2 + S0</code>
+            <code>Y = data[index]</code>
+          </div>
+
+          <div class="boolean-box">
+            <span class="boolean-label">Boolean Expression</span>
+            <code>Y = (S1' · S0' · D0) + (S1' · S0 · D1) + (S1 · S0' · D2) + (S1 · S0 · D3)</code>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

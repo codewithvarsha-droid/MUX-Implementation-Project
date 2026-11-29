@@ -1,0 +1,547 @@
+:root {
+  --bg-page: #f7f9fc;
+  --bg-surface: #ffffff;
+  --navy: #0f2447;
+  --navy-light: #243b61;
+  --soft-blue: #eaf1fb;
+  --border-soft: #d6e0ee;
+  --text-muted: #52647c;
+  --teal: #0d9488;
+  --teal-soft: #e6f7f5;
+  --line-default: #8da2bf;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--navy);
+  line-height: 1.5;
+  padding: 32px 20px 48px;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 1. Header */
+.site-header {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 10px rgba(15, 36, 71, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.site-header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy-light);
+  margin-top: 2px;
+}
+
+.header-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.reset-btn {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.reset-btn:hover {
+  background-color: var(--navy-light);
+}
+
+/* Shared Panel Style */
+.panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 24px 26px;
+  box-shadow: 0 2px 10px rgba(15, 36, 71, 0.04);
+}
+
+.panel-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--soft-blue);
+}
+
+.two-col-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* 2. Inputs & Selection Lines */
+.group-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.data-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.input-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--soft-blue);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.input-item.is-selected {
+  background-color: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+.input-label {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--navy);
+}
+
+.input-value {
+  font-family: "Consolas", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 16px;
+  text-align: right;
+  color: var(--navy);
+}
+
+.selection-block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--soft-blue);
+}
+
+.select-inputs-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.select-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--soft-blue);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.select-state {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  min-width: 66px;
+}
+
+/* Simple Toggle Switch */
+.switch-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.switch-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: #b8c7dc;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+.switch-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.15s ease;
+}
+
+.switch-btn[aria-checked="true"] .switch-track {
+  background-color: var(--navy);
+}
+
+.switch-btn[aria-checked="true"] .switch-knob {
+  transform: translateX(20px);
+}
+
+/* 3. HTML & CSS 4:1 Multiplexer Circuit Diagram */
+.circuit-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 8px 6px;
+}
+
+.circuit-diagram {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+}
+
+.circuit-inputs {
+  grid-column: 1;
+  grid-row: 1;
+  height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.circuit-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pin-text {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 24px;
+  text-align: center;
+}
+
+.h-line {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background-color: var(--line-default);
+}
+
+/* Highlighted selected input line in teal */
+.circuit-input-row.active-line .pin-text {
+  color: var(--teal);
+}
+
+.circuit-input-row.active-line .h-line {
+  background-color: var(--teal);
+  height: 4px;
+}
+
+.mux-block {
+  grid-column: 2;
+  grid-row: 1;
+  width: 152px;
+  height: 168px;
+  background-color: var(--soft-blue);
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mux-label {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.03em;
+}
+
+.circuit-selects {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+}
+
+.circuit-select-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.v-line {
+  display: block;
+  width: 3px;
+  height: 38px;
+  background-color: var(--navy);
+}
+
+.circuit-output {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.output-line {
+  background-color: var(--teal);
+  height: 4px;
+}
+
+.output-pin {
+  color: var(--teal);
+}
+
+/* 4. Output Result */
+.output-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.output-prominent {
+  background-color: var(--soft-blue);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.output-prominent.is-high {
+  background-color: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+.output-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.output-big {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.output-prominent.is-high .output-big {
+  color: var(--teal);
+}
+
+.output-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+}
+
+.detail-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* 5. Selection Truth Table */
+.truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.truth-table th {
+  background-color: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 11px 12px;
+  text-align: center;
+}
+
+.truth-table td {
+  padding: 11px 12px;
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+  font-family: "Consolas", "Courier New", monospace;
+  color: var(--navy);
+}
+
+.truth-table tbody tr.active-row {
+  background-color: var(--teal-soft);
+  font-weight: 700;
+}
+
+.truth-table tbody tr.active-row td {
+  color: var(--teal);
+}
+
+.truth-table tbody tr.active-row td:first-child {
+  box-shadow: inset 4px 0 0 var(--teal);
+}
+
+/* 6. Array Implementation */
+.array-points {
+  padding-left: 20px;
+  color: var(--navy-light);
+  font-size: 0.94rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.array-points code {
+  font-family: "Consolas", "Courier New", monospace;
+  background-color: var(--soft-blue);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.formula-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formula-box {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.98rem;
+}
+
+.boolean-box {
+  background-color: var(--soft-blue);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.boolean-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.boolean-box code {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.88rem;
+  color: var(--navy);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* Responsive Design */
+@media (max-width: 860px) {
+  .two-col-row {
+    grid-template-columns: 1fr;
+  }
+
+  .data-inputs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 16px 12px 32px;
+  }
+
+  .panel,
+  .site-header {
+    padding: 18px 16px;
+  }
+
+  .data-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .h-line {
+    width: 34px;
+  }
+
+  .mux-block {
+    width: 120px;
+  }
+}
